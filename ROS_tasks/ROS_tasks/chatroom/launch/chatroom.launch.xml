@@ -1,0 +1,23 @@
+<launch>
+  <!-- Three independent chat users connected to the same ROS topic. -->
+  <node pkg="chatroom" exec="chat_user" name="alice" output="screen">
+    <param name="user_name" value="Alice" />
+    <param name="interactive" value="false" />
+    <param name="demo_message" value="Hello everyone, Alice is connected!" />
+    <param name="demo_delay_ms" value="2000" />
+  </node>
+
+  <node pkg="chatroom" exec="chat_user" name="bob" output="screen">
+    <param name="user_name" value="Bob" />
+    <param name="interactive" value="false" />
+    <param name="demo_message" value="Hi Alice and Charlie, Bob is here." />
+    <param name="demo_delay_ms" value="3500" />
+  </node>
+
+  <node pkg="chatroom" exec="chat_user" name="charlie" output="screen">
+    <param name="user_name" value="Charlie" />
+    <param name="interactive" value="false" />
+    <param name="demo_message" value="Good day! Charlie can see both messages." />
+    <param name="demo_delay_ms" value="5000" />
+  </node>
+</launch>
