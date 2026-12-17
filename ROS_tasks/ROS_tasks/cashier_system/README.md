@@ -1,7 +1,7 @@
 # cashier_system
 
 ## Task
-A ROS2 (C++) billing workflow: bills are created from user input, inventory and income are updated from those bills, and the current state can be viewed at any time.
+A ROS2 billing workflow: bills are created from user input, inventory and income are updated from those bills, and the current state can be viewed directly at any time.
 
 ## Approach
 | Node | Role |
@@ -14,8 +14,6 @@ A ROS2 (C++) billing workflow: bills are created from user input, inventory and 
 - **All-or-nothing bills:** every line is checked before anything changes. Repeated items are added together first.
 - **Parameters:** the starting items, prices, stock and low-stock threshold come from `config/inventory.yaml`.
 - **Late joiners:** `/inventory_status` uses transient-local QoS, so a node started later still gets the latest state.
-
-Stock and income are held in memory and reset when `inventory_node` restarts.
 
 ## Topics
 | Topic | Type | Publisher | Subscriber |
@@ -34,8 +32,6 @@ Stock and income are held in memory and reset when `inventory_node` restarts.
 | `srv/GetStatus` (`/get_status`) | empty request; response is a `SystemStatus` |
 
 ## Build and run
-From the workspace root (tested on ROS2 Jazzy):
-
 ```bash
 colcon build --packages-select cashier_system
 source install/setup.bash          # in every new terminal
@@ -53,11 +49,10 @@ done
 ```
 
 ## RQT graph
-Run `rqt_graph` while all three nodes are running, choose **Nodes/Topics (all)**, save the image as `rqt_graph.png` in this folder.
 
 ![RQT graph](rqt_graph.png)
 
-The service does not appear in `rqt_graph`. The overall data flow is:
+The data flow is:
 
 ```mermaid
 flowchart LR
@@ -66,6 +61,4 @@ flowchart LR
   I -- /inventory_status --> B
   S[status_node] <-. /get_status service .-> I
 ```
-
-## Demo video
-YouTube: _add your link here_
+YouTube: 
