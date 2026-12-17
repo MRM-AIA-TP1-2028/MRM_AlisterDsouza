@@ -52,14 +52,4 @@ done
 
 <img width="1581" height="313" alt="Graph_cash" src="https://github.com/user-attachments/assets/c3350c59-1206-422b-95ea-66694b8af387" />
 
-
-The data flow is:
-
-```mermaid
-flowchart LR
-  B[billing_node] -- /bills --> I[inventory_node]
-  I -- /bill_result --> B
-  I -- /inventory_status --> B
-  S[status_node] <-. /get_status service .-> I
-```
 YouTube: 
