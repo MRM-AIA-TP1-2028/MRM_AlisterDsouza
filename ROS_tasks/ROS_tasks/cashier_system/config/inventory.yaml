@@ -1,0 +1,6 @@
+inventory_node:
+  ros__parameters:
+    item_names: ["apple", "bread", "milk", "eggs", "soap"]
+    item_prices: [20.0, 40.0, 30.0, 7.0, 35.0]
+    item_stock: [50, 20, 30, 100, 15]
+    low_stock_threshold: 5
